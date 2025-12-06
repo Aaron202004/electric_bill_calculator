@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neon Charge — Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="signup">
+  <div class="app">
+    <header class="header card">
+      <div class="brand">
+        <div class="logo">NC</div>
+        <h1>Neon Charge</h1>
+      </div>
+      <nav class="nav">
+        <a href="/index.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="card form-wrap">
+      <h2 style="margin-top:0;color:var(--accent-pink)">Create account</h2>
+      <p class="small">Use your email and a secure password.</p>
+      <form id="signupForm" style="margin-top:12px;">
+        <label for="email">Email</label>
+        <input id="email" type="email" required placeholder="you@example.com" />
+        <label for="password" style="margin-top:10px">Password</label>
+        <input id="password" type="password" required placeholder="choose a strong password" />
+        <div style="margin-top:14px;display:flex;gap:12px;align-items:center">
+          <button class="btn" type="submit">CREATE ACCOUNT</button>
+          <div id="status" class="small" style="opacity:.9"></div>
+        </div>
+      </form>
+      <p class="footer">Already have an account? <a href="/index.html">Sign in</a></p>
+    </main>
+
+    <footer class="card footer small">Neon Charge • Electric Bill Calculator</footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

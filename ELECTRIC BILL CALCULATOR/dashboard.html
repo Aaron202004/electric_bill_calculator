@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neon Charge — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="dashboard">
+  <div class="app">
+    <header class="header card">
+      <div class="brand">
+        <div class="logo">NC</div>
+        <h1>Neon Charge</h1>
+      </div>
+      <nav class="nav">
+        <a href="/calculator.html">Calculator</a>
+        <a href="/history.html">History</a>
+        <a href="/profile.html">Profile</a>
+        <a id="logoutBtn" href="#" style="color:var(--accent-lime)">Log Out</a>
+      </nav>
+    </header>
+
+    <main class="card">
+      <h2 style="margin-top:0;color:var(--accent-pink)">Live Consumption Feed</h2>
+      <p class="small">Simulated live-updating kWh consumption meter.</p>
+      <div style="margin-top:18px;display:grid;grid-template-columns:1fr 320px;gap:16px">
+        <div class="meter card" id="liveMeter">0.00 kWh/s</div>
+        <div class="card" style="display:flex;flex-direction:column;gap:10px">
+          <div>
+            <div class="small">Estimated Current Rate</div>
+            <div style="font-size:20px;color:var(--accent-cyan);font-weight:700">0.35 kW</div>
+          </div>
+          <div>
+            <div class="small">Suggested Action</div>
+            <div style="font-size:15px;color:var(--accent-lime)">Enable night shift billing mode</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="card footer small">Neon Charge • Live simulated feed</footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

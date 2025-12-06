@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neon Charge — Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="profile">
+  <div class="app">
+    <header class="header card">
+      <div class="brand">
+        <div class="logo">NC</div>
+        <h1>Neon Charge</h1>
+      </div>
+      <nav class="nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/calculator.html">Calculator</a>
+        <a href="/history.html">History</a>
+        <a id="logoutBtn" href="#" style="color:var(--accent-lime)">Log Out</a>
+      </nav>
+    </header>
+
+    <main class="card form-wrap">
+      <h2 style="margin-top:0;color:var(--accent-pink)">Profile</h2>
+      <p class="small">Read-only account details fetched from Supabase Auth.</p>
+
+      <div style="margin-top:12px">
+        <label>User ID (UUID)</label>
+        <div id="userId" class="input" style="background:transparent;border:none;padding:8px 0;color:#cfefff"></div>
+
+        <label style="margin-top:10px">Email Address</label>
+        <div id="userEmail" class="input" style="background:transparent;border:none;padding:8px 0;color:#cfefff"></div>
+
+        <label style="margin-top:10px">Last Sign-In Time</label>
+        <div id="lastSignIn" class="input" style="background:transparent;border:none;padding:8px 0;color:#cfefff"></div>
+
+        <label style="margin-top:10px">Creation Date</label>
+        <div id="createdAt" class="input" style="background:transparent;border:none;padding:8px 0;color:#cfefff"></div>
+
+        <div style="margin-top:18px">
+          <button id="logoutBtn2" class="btn">Log Out</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="card footer small">Neon Charge • Profile</footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

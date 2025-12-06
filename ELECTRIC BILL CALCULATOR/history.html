@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neon Charge — History</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="history">
+  <div class="app">
+    <header class="header card">
+      <div class="brand">
+        <div class="logo">NC</div>
+        <h1>Neon Charge</h1>
+      </div>
+      <nav class="nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/calculator.html">Calculator</a>
+        <a href="/profile.html">Profile</a>
+        <a id="logoutBtn" href="#" style="color:var(--accent-lime)">Log Out</a>
+      </nav>
+    </header>
+
+    <main class="card">
+      <h2 style="margin-top:0;color:var(--accent-pink)">Billing History</h2>
+      <p class="small">Your personal billing history (only your records are shown).</p>
+
+      <div style="margin-top:12px;overflow:auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>kWh Used</th>
+              <th>Rate ($/kWh)</th>
+              <th>Total Bill ($)</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="4" style="text-align:center;opacity:.7">Loading...</td></tr>
+          </tbody>
+        </table>
+        <div id="historyStatus" class="small" style="margin-top:8px"></div>
+      </div>
+    </main>
+
+    <footer class="card footer small">Neon Charge • Your private billing records</footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

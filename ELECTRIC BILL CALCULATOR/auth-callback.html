@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Confirming Email — Neon Charge</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header card">
+      <div class="brand">
+        <div class="logo">NC</div>
+        <h1>Neon Charge</h1>
+      </div>
+    </header>
+
+    <main class="card" style="text-align:center;padding:40px">
+      <h2 style="color:var(--accent-cyan)">✓ Email Confirmed!</h2>
+      <p>Your email has been confirmed. Redirecting to dashboard...</p>
+      <div id="status" style="margin-top:20px;color:var(--accent-lime);font-size:14px">Processing...</div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { supabaseReady } from './app.js';
+
+    async function handleCallback() {
+      try {
+        // Wait for supabase to be ready
+        await supabaseReady;
+        
+        // Get the current session from Supabase auth (the callback URL includes the session token)
+        const { data: { session } } = await window.supabase.auth.getSession();
+        
+        if (session) {
+          document.getElementById('status').textContent = '✓ Confirmed! Redirecting...';
+          setTimeout(() => {
+            window.location.href = '/dashboard.html';
+          }, 1000);
+        } else {
+          document.getElementById('status').textContent = '✓ Confirmed! You can now sign in.';
+          setTimeout(() => {
+            window.location.href = '/index.html';
+          }, 2000);
+        }
+      } catch (err) {
+        document.getElementById('status').textContent = '✓ Confirmed! Redirecting to sign in...';
+        setTimeout(() => {
+          window.location.href = '/index.html';
+        }, 1000);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', handleCallback);
+    } else {
+      handleCallback();
+    }
+  </script>
+</body>
+</html>

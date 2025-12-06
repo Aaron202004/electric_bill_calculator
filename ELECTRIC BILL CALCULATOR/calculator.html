@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neon Charge — Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="calculator">
+  <div class="app">
+    <header class="header card">
+      <div class="brand">
+        <div class="logo">NC</div>
+        <h1>Neon Charge</h1>
+      </div>
+      <nav class="nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/history.html">History</a>
+        <a href="/profile.html">Profile</a>
+        <a id="logoutBtn" href="#" style="color:var(--accent-lime)">Log Out</a>
+      </nav>
+    </header>
+
+    <main class="card form-wrap">
+      <h2 style="margin-top:0;color:var(--accent-pink)">Bill Calculator</h2>
+      <p class="small">Enter usage and rate, then press CALCULATE. Results are saved automatically.</p>
+
+      <form id="calcForm" style="margin-top:12px;">
+        <label for="monthSelect">Billing Month</label>
+        <select id="monthSelect" required>
+          <option value="January">January</option>
+          <option value="February">February</option>
+          <option value="March">March</option>
+          <option value="April">April</option>
+          <option value="May">May</option>
+          <option value="June">June</option>
+          <option value="July">July</option>
+          <option value="August">August</option>
+          <option value="September">September</option>
+          <option value="October">October</option>
+          <option value="November">November</option>
+          <option value="December">December</option>
+        </select>
+
+        <label for="kwhUsage" style="margin-top:10px">kWh Usage</label>
+        <input id="kwhUsage" type="number" step="0.01" min="0" required placeholder="e.g., 214.50" />
+
+        <label for="kwhRate" style="margin-top:10px">Kilowatt Rate ($ per kWh)</label>
+        <input id="kwhRate" type="number" step="0.0001" min="0" required placeholder="e.g., 0.12" />
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:14px">
+          <button id="calculateBtn" class="btn">CALCULATE</button>
+          <div style="flex:1">
+            <div class="small">TOTAL NEON CHARGE</div>
+            <div id="totalResult" style="font-size:20px;color:var(--accent-cyan);font-weight:700">0.00</div>
+            <div id="autoSaveStatus" class="small" style="opacity:.9"></div>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <footer class="card footer small">Neon Charge • Calculator saves to your billing history automatically</footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

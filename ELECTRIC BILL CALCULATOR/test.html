@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neon Charge — Quick Test</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="test">
+  <div class="app">
+    <header class="header card">
+      <div class="brand">
+        <div class="logo">NC</div>
+        <h1>Neon Charge</h1>
+      </div>
+      <nav class="nav">
+        <a href="/index.html">Login</a>
+        <a href="/signup.html">Sign Up</a>
+      </nav>
+    </header>
+
+    <main class="card">
+      <h2 style="margin-top:0;color:var(--accent-pink)">🧪 Quick Test</h2>
+      <p class="small">Test login → calculator save → verify Supabase connection</p>
+
+      <div style="margin-top:12px;padding:12px;background:rgba(255,200,0,0.08);border:1px solid rgba(255,200,0,0.3);border-radius:6px;font-size:12px">
+        <strong style="color:var(--accent-pink)">⚠ Before testing, ensure your Supabase Auth is configured:</strong>
+        <ol style="margin:6px 0;padding-left:18px;line-height:1.6">
+          <li>Go to <strong>Authentication → Providers → Email</strong> — enable "Email/Password" auth</li>
+          <li>Go to <strong>Authentication → URL Configuration</strong> — add <code style="background:rgba(0,230,255,0.1);padding:2px 4px;border-radius:2px">http://localhost:8080</code> to <strong>Site URL</strong> and <strong>Redirect URLs</strong></li>
+          <li>Use the test email below (must be valid format: user@domain)</li>
+        </ol>
+      </div>
+
+      <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <!-- Left: Quick Actions -->
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--accent-cyan)">Quick Actions</h3>
+          
+          <div style="margin-bottom:12px">
+            <label style="display:block;margin-bottom:6px">Test Email</label>
+            <input id="testEmail" type="email" placeholder="user@example.com" value="user.test@example.com" />
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label style="display:block;margin-bottom:6px">Test Password</label>
+            <input id="testPassword" type="password" placeholder="password123" value="password123" />
+          </div>
+
+          <div style="margin-bottom:12px;display:flex;gap:6px;flex-direction:column">
+            <button id="testSignUp" class="btn" style="width:100%">1. Test Sign Up</button>
+            <button id="testSignIn" class="btn" style="width:100%">2. Test Sign In</button>
+            <button id="testCalculate" class="btn" style="width:100%">3. Test Calculate & Save</button>
+            <button id="testFetch" class="btn" style="width:100%">4. Fetch My Records</button>
+            <button id="testLogOut" class="btn" style="width:100%">5. Sign Out</button>
+          </div>
+
+          <div style="margin-top:12px;padding:10px;background:rgba(0,230,255,0.05);border-radius:8px;border-left:2px solid var(--accent-cyan)">
+            <div class="small">Status:</div>
+            <div id="testStatus" style="color:var(--accent-lime);font-weight:700;margin-top:4px">Ready</div>
+          </div>
+        </div>
+
+        <!-- Right: Response Viewer -->
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--accent-pink)">Latest Response</h3>
+          <pre id="responseViewer" style="
+            background:rgba(0,0,0,0.5);
+            border:1px solid rgba(0,230,255,0.1);
+            border-radius:6px;
+            padding:10px;
+            font-size:11px;
+            color:#00e6ff;
+            max-height:280px;
+            overflow-y:auto;
+            margin:0;
+            word-break:break-all;
+            white-space:pre-wrap;
+          ">No response yet...</pre>
+        </div>
+      </div>
+    </main>
+
+    <footer class="card footer small">Neon Charge • Test Page — Check 🐛 Debug Logs (bottom-right) for real-time events</footer>
+  </div>
+
+  <script type="module">
+    import { supabase, signUp, signIn, signOut, getCurrentUser, saveBillingRecord, fetchBillingHistory, debugLog } from './app.js';
+
+    // Wait for DOM to fully load
+    function runTests() {
+      const statusEl = document.getElementById('testStatus');
+      const responseEl = document.getElementById('responseViewer');
+
+      const setStatus = (msg, color = 'var(--accent-lime)') => {
+        statusEl.textContent = msg;
+        statusEl.style.color = color;
+      };
+
+      const setResponse = (obj) => {
+        responseEl.textContent = JSON.stringify(obj, null, 2);
+      };
+
+      document.getElementById('testSignUp').addEventListener('click', async () => {
+        setStatus('Signing up...');
+        const email = document.getElementById('testEmail').value;
+        const password = document.getElementById('testPassword').value;
+        try {
+          const { data, error } = await signUp(email, password);
+          if (error) {
+            setStatus('Sign Up FAILED: ' + error.message, 'var(--accent-pink)');
+            setResponse({ error: error.message });
+            return;
+          }
+          setStatus('Sign Up SUCCESS', 'var(--accent-lime)');
+          setResponse({ user: data?.user, session: data?.session });
+        } catch (err) {
+          setStatus('Sign Up ERROR: ' + err.message, 'var(--accent-pink)');
+          setResponse({ error: err.message });
+        }
+      });
+
+      document.getElementById('testSignIn').addEventListener('click', async () => {
+        setStatus('Signing in...');
+        const email = document.getElementById('testEmail').value;
+        const password = document.getElementById('testPassword').value;
+        try {
+          const { data, error } = await signIn(email, password);
+          if (error) {
+            setStatus('Sign In FAILED: ' + error.message, 'var(--accent-pink)');
+            setResponse({ error: error.message });
+            return;
+          }
+          setStatus('Sign In SUCCESS', 'var(--accent-lime)');
+          setResponse({ user: data?.user, session: data?.session });
+        } catch (err) {
+          setStatus('Sign In ERROR: ' + err.message, 'var(--accent-pink)');
+          setResponse({ error: err.message });
+        }
+      });
+
+      document.getElementById('testCalculate').addEventListener('click', async () => {
+        setStatus('Testing calculate & save...');
+        try {
+          const user = await getCurrentUser();
+          if (!user) {
+            setStatus('Not authenticated! Sign in first.', 'var(--accent-pink)');
+            return;
+          }
+          const { data, error } = await saveBillingRecord({
+            month: 'December',
+            kwh_usage: 250.5,
+            kwh_rate: 0.12,
+            total_bill: 30.06
+          });
+          if (error) {
+            setStatus('Save FAILED: ' + error.message, 'var(--accent-pink)');
+            setResponse({ error: error.message });
+            return;
+          }
+          setStatus('Save SUCCESS ✓', 'var(--accent-lime)');
+          setResponse({ data, user: user.id });
+        } catch (err) {
+          setStatus('Calculate ERROR: ' + err.message, 'var(--accent-pink)');
+          setResponse({ error: err.message });
+        }
+      });
+
+      document.getElementById('testFetch').addEventListener('click', async () => {
+        setStatus('Fetching records...');
+        try {
+          const user = await getCurrentUser();
+          if (!user) {
+            setStatus('Not authenticated! Sign in first.', 'var(--accent-pink)');
+            return;
+          }
+          const { data, error } = await fetchBillingHistory();
+          if (error) {
+            setStatus('Fetch FAILED: ' + error.message, 'var(--accent-pink)');
+            setResponse({ error: error.message });
+            return;
+          }
+          setStatus(`Fetch SUCCESS — ${data?.length || 0} records`, 'var(--accent-lime)');
+          setResponse({ records: data, count: data?.length || 0 });
+        } catch (err) {
+          setStatus('Fetch ERROR: ' + err.message, 'var(--accent-pink)');
+          setResponse({ error: err.message });
+        }
+      });
+
+      document.getElementById('testLogOut').addEventListener('click', async () => {
+        setStatus('Signing out...');
+        try {
+          const { error } = await signOut();
+          if (error) {
+            setStatus('Sign Out FAILED: ' + error.message, 'var(--accent-pink)');
+            return;
+          }
+          setStatus('Signed out ✓', 'var(--accent-lime)');
+          setResponse({ message: 'You are now signed out' });
+        } catch (err) {
+          setStatus('Sign Out ERROR: ' + err.message, 'var(--accent-pink)');
+          setResponse({ error: err.message });
+        }
+      });
+
+      // Initialize response viewer
+      setResponse({ ready: true, instructions: 'Click buttons to test auth and database operations. Check 🐛 Debug Logs in bottom-right for real-time events.' });
+    }
+
+    // Run when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', runTests);
+    } else {
+      runTests();
+    }
+  </script>
+
+</body>
+</html>
